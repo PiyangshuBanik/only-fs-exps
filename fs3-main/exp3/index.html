@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Progressive Web App with offline capabilities and advanced caching">
+    <meta name="theme-color" content="#2196F3">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PWA Demo">
+    
+    <title>PWA Demo - Progressive Web App</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512x512.png">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <h1 class="logo">
+                        <i class="fas fa-rocket"></i>
+                        PWA Demo
+                    </h1>
+                    <nav class="nav">
+                        <a href="/" class="nav-link active" data-link>
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                        <a href="/about" class="nav-link" data-link>
+                            <i class="fas fa-info-circle"></i> About
+                        </a>
+                        <a href="/products" class="nav-link" data-link>
+                            <i class="fas fa-box"></i> Products
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="container">
+                <div class="status-content">
+                    <!-- Online/Offline Indicator -->
+                    <div class="status-indicator" id="networkStatus">
+                        <i class="fas fa-wifi"></i>
+                        <span id="networkStatusText">Online</span>
+                    </div>
+                    
+                    <!-- Service Worker Status -->
+                    <div class="status-indicator" id="swStatus">
+                        <i class="fas fa-cog"></i>
+                        <span id="swStatusText">Loading...</span>
+                    </div>
+                    
+                    <!-- Cache Status -->
+                    <div class="status-indicator" id="cacheStatus">
+                        <i class="fas fa-database"></i>
+                        <span id="cacheStatusText">Checking cache...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Install Banner -->
+        <div class="install-banner" id="installBanner" style="display: none;">
+            <div class="container">
+                <div class="install-content">
+                    <div class="install-info">
+                        <i class="fas fa-download"></i>
+                        <span>Install this app for a better experience!</span>
+                    </div>
+                    <div class="install-actions">
+                        <button class="btn btn-primary" id="installButton">
+                            <i class="fas fa-plus"></i> Install
+                        </button>
+                        <button class="btn btn-secondary" id="dismissInstall">
+                            <i class="fas fa-times"></i> Dismiss
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Update Available Banner -->
+        <div class="update-banner" id="updateBanner" style="display: none;">
+            <div class="container">
+                <div class="update-content">
+                    <div class="update-info">
+                        <i class="fas fa-sync-alt"></i>
+                        <span>A new version is available!</span>
+                    </div>
+                    <button class="btn btn-primary" id="updateButton">
+                        <i class="fas fa-redo"></i> Update Now
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Home Page Content (Default) -->
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Welcome to PWA Demo</h1>
+                        <p class="hero-subtitle">
+                            A fully functional Progressive Web App with offline capabilities, 
+                            service workers, and advanced caching strategies using Workbox.
+                        </p>
+                        <div class="hero-features">
+                            <div class="feature-card">
+                                <i class="fas fa-bolt feature-icon"></i>
+                                <h3>Lightning Fast</h3>
+                                <p>Cached assets load instantly</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-wifi-slash feature-icon"></i>
+                                <h3>Works Offline</h3>
+                                <p>Full functionality without internet</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-mobile-alt feature-icon"></i>
+                                <h3>Installable</h3>
+                                <p>Add to home screen like a native app</p>
+                            </div>
+                            <div class="feature-card">
+                                <i class="fas fa-sync feature-icon"></i>
+                                <h3>Auto-Sync</h3>
+                                <p>Data syncs when back online</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PWA Features Section -->
+            <section class="section">
+                <div class="container">
+                    <h2 class="section-title">PWA Features Implemented</h2>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Manifest.json Configuration</h4>
+                                <p>Complete PWA manifest with icons, theme colors, and display settings</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Service Worker Registration</h4>
+                                <p>Basic service worker with static asset caching and lifecycle management</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Workbox Integration</h4>
+                                <p>Advanced caching strategies (NetworkFirst, CacheFirst, StaleWhileRevalidate)</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Runtime API Caching</h4>
+                                <p>API responses cached with NetworkFirst strategy for offline access</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>IndexedDB Storage</h4>
+                                <p>Structured data storage for offline CRUD operations</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Offline Detection</h4>
+                                <p>Real-time network status monitoring and visual feedback</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testing Instructions -->
+            <section class="section section-alt">
+                <div class="container">
+                    <h2 class="section-title">How to Test</h2>
+                    <div class="instructions">
+                        <div class="instruction-card">
+                            <div class="instruction-number">1</div>
+                            <div class="instruction-content">
+                                <h4>Check PWA Status</h4>
+                                <p>Open DevTools → Application → Manifest to verify PWA configuration</p>
+                            </div>
+                        </div>
+                        <div class="instruction-card">
+                            <div class="instruction-number">2</div>
+                            <div class="instruction-content">
+                                <h4>Test Service Worker</h4>
+                                <p>DevTools → Application → Service Workers to see active worker</p>
+                            </div>
+                        </div>
+                        <div class="instruction-card">
+                            <div class="instruction-number">3</div>
+                            <div class="instruction-content">
+                                <h4>View Cached Assets</h4>
+                                <p>DevTools → Application → Cache Storage to see cached files</p>
+                            </div>
+                        </div>
+                        <div class="instruction-card">
+                            <div class="instruction-number">4</div>
+                            <div class="instruction-content">
+                                <h4>Test Offline Mode</h4>
+                                <p>DevTools → Network → Toggle "Offline" to test offline functionality</p>
+                            </div>
+                        </div>
+                        <div class="instruction-card">
+                            <div class="instruction-number">5</div>
+                            <div class="instruction-content">
+                                <h4>Install the App</h4>
+                                <p>Click the install banner or browser's install prompt</p>
+                            </div>
+                        </div>
+                        <div class="instruction-card">
+                            <div class="instruction-number">6</div>
+                            <div class="instruction-content">
+                                <h4>Test Products Page</h4>
+                                <p>Visit Products page, go offline, and see cached data still works</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2026 PWA Demo - Progressive Web Application Experiment No. 3</p>
+                <p class="footer-tech">Built with Vanilla JavaScript, Service Workers, Workbox, and IndexedDB</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        // Service Worker Registration with Update Detection
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                // Register Workbox service worker
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('✅ Service Worker registered:', registration);
+                        
+                        // Update status
+                        const swStatus = document.getElementById('swStatusText');
+                        if (swStatus) {
+                            swStatus.textContent = 'Active';
+                            swStatus.parentElement.classList.add('status-success');
+                        }
+                        
+                        // Check for updates
+                        registration.addEventListener('updatefound', () => {
+                            const newWorker = registration.installing;
+                            
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    // New service worker available
+                                    const updateBanner = document.getElementById('updateBanner');
+                                    if (updateBanner) {
+                                        updateBanner.style.display = 'block';
+                                    }
+                                }
+                            });
+                        });
+                    })
+                    .catch(error => {
+                        console.error('❌ Service Worker registration failed:', error);
+                        const swStatus = document.getElementById('swStatusText');
+                        if (swStatus) {
+                            swStatus.textContent = 'Failed';
+                            swStatus.parentElement.classList.add('status-error');
+                        }
+                    });
+            });
+            
+            // Handle update button
+            document.addEventListener('DOMContentLoaded', () => {
+                const updateButton = document.getElementById('updateButton');
+                if (updateButton) {
+                    updateButton.addEventListener('click', () => {
+                        window.location.reload();
+                    });
+                }
+            });
+        } else {
+            console.warn('⚠️ Service Workers not supported in this browser');
+        }
+    </script>
+</body>
+</html>
