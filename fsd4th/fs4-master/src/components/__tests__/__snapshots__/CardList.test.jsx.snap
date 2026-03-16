@@ -1,0 +1,194 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CardList Component — Snapshot Tests matches snapshot for a fully populated cards list with tags 1`] = `
+<DocumentFragment>
+  <div
+    class="cardlist"
+    data-testid="cardlist"
+  >
+    <div
+      class="card"
+      data-testid="card"
+    >
+      <div
+        class="card-header"
+      >
+        <h3
+          class="card-title"
+          data-testid="card-title"
+        >
+          Getting Started
+        </h3>
+        <span
+          class="card-tag"
+          data-testid="card-tag"
+        >
+          Tutorial
+        </span>
+      </div>
+      <p
+        class="card-description"
+        data-testid="card-description"
+      >
+        Learn the basics of using the platform.
+      </p>
+    </div>
+    <div
+      class="card"
+      data-testid="card"
+    >
+      <div
+        class="card-header"
+      >
+        <h3
+          class="card-title"
+          data-testid="card-title"
+        >
+          Advanced Configuration
+        </h3>
+        <span
+          class="card-tag"
+          data-testid="card-tag"
+        >
+          Guide
+        </span>
+      </div>
+      <p
+        class="card-description"
+        data-testid="card-description"
+      >
+        Deep-dive into settings and customisation options.
+      </p>
+    </div>
+    <div
+      class="card"
+      data-testid="card"
+    >
+      <div
+        class="card-header"
+      >
+        <h3
+          class="card-title"
+          data-testid="card-title"
+        >
+          API Reference
+        </h3>
+        <span
+          class="card-tag"
+          data-testid="card-tag"
+        >
+          Reference
+        </span>
+      </div>
+      <p
+        class="card-description"
+        data-testid="card-description"
+      >
+        Full reference for all available API endpoints.
+      </p>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`CardList Component — Snapshot Tests matches snapshot for a list containing only a single card 1`] = `
+<DocumentFragment>
+  <div
+    class="cardlist"
+    data-testid="cardlist"
+  >
+    <div
+      class="card"
+      data-testid="card"
+    >
+      <div
+        class="card-header"
+      >
+        <h3
+          class="card-title"
+          data-testid="card-title"
+        >
+          Getting Started
+        </h3>
+        <span
+          class="card-tag"
+          data-testid="card-tag"
+        >
+          Tutorial
+        </span>
+      </div>
+      <p
+        class="card-description"
+        data-testid="card-description"
+      >
+        Learn the basics of using the platform.
+      </p>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`CardList Component — Snapshot Tests matches snapshot for an empty cards array (empty-state UI) 1`] = `
+<DocumentFragment>
+  <div
+    class="cardlist-empty"
+    data-testid="cardlist-empty"
+  >
+    <p>
+      No cards to display.
+    </p>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`CardList Component — Snapshot Tests matches snapshot for cards rendered without a tag property 1`] = `
+<DocumentFragment>
+  <div
+    class="cardlist"
+    data-testid="cardlist"
+  >
+    <div
+      class="card"
+      data-testid="card"
+    >
+      <div
+        class="card-header"
+      >
+        <h3
+          class="card-title"
+          data-testid="card-title"
+        >
+          Card A
+        </h3>
+      </div>
+      <p
+        class="card-description"
+        data-testid="card-description"
+      >
+        Description for card A.
+      </p>
+    </div>
+    <div
+      class="card"
+      data-testid="card"
+    >
+      <div
+        class="card-header"
+      >
+        <h3
+          class="card-title"
+          data-testid="card-title"
+        >
+          Card B
+        </h3>
+      </div>
+      <p
+        class="card-description"
+        data-testid="card-description"
+      >
+        Description for card B.
+      </p>
+    </div>
+  </div>
+</DocumentFragment>
+`;

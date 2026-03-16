@@ -1,0 +1,131 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Dashboard Component — Snapshot Tests matches snapshot for the empty state (no data) 1`] = `
+<DocumentFragment>
+  <div
+    class="dashboard dashboard--empty"
+    data-testid="dashboard-empty"
+  >
+    <h2>
+      No Data Available
+    </h2>
+    <p>
+      There are no items to display right now. Check back later!
+    </p>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Dashboard Component — Snapshot Tests matches snapshot for the error state with an error message 1`] = `
+<DocumentFragment>
+  <div
+    class="dashboard dashboard--error"
+    data-testid="dashboard-error"
+    role="alert"
+  >
+    <h2>
+      Something went wrong
+    </h2>
+    <p
+      class="error-text"
+    >
+      Failed to fetch dashboard data.
+    </p>
+    <button
+      data-testid="retry-button"
+    >
+      Retry
+    </button>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Dashboard Component — Snapshot Tests matches snapshot for the loaded state with sample data 1`] = `
+<DocumentFragment>
+  <div
+    class="dashboard dashboard--loaded"
+    data-testid="dashboard-loaded"
+  >
+    <h2>
+      Dashboard
+    </h2>
+    <ul
+      class="dashboard-list"
+      data-testid="dashboard-list"
+    >
+      <li
+        class="dashboard-item"
+        data-testid="dashboard-item-1"
+      >
+        <strong>
+          Total Users
+        </strong>
+        <span
+          class="dashboard-value"
+        >
+          1,204
+        </span>
+      </li>
+      <li
+        class="dashboard-item"
+        data-testid="dashboard-item-2"
+      >
+        <strong>
+          Revenue (MTD)
+        </strong>
+        <span
+          class="dashboard-value"
+        >
+          $48,320
+        </span>
+      </li>
+      <li
+        class="dashboard-item"
+        data-testid="dashboard-item-3"
+      >
+        <strong>
+          Active Sessions
+        </strong>
+        <span
+          class="dashboard-value"
+        >
+          87
+        </span>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Dashboard Component — Snapshot Tests matches snapshot for the loading state 1`] = `
+<DocumentFragment>
+  <div
+    class="dashboard dashboard--loading"
+    data-testid="dashboard-loading"
+  >
+    <div
+      aria-label="Loading"
+      class="spinner"
+    />
+    <p>
+      Loading dashboard data…
+    </p>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`Dashboard Component — Snapshot Tests matches snapshot when status is "loaded" but data array is empty 1`] = `
+<DocumentFragment>
+  <div
+    class="dashboard dashboard--empty"
+    data-testid="dashboard-empty"
+  >
+    <h2>
+      No Data Available
+    </h2>
+    <p>
+      There are no items to display right now. Check back later!
+    </p>
+  </div>
+</DocumentFragment>
+`;
